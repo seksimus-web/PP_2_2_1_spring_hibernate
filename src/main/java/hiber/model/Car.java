@@ -7,7 +7,7 @@ import javax.persistence.*;
 public class Car {
 
     @Id
-    @GeneratedValue()
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(name="model")
@@ -39,8 +39,8 @@ public class Car {
         this.series = series;
     }
 
-    public void setId(Long id1) {
-        this.id = id1;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Long getId() {

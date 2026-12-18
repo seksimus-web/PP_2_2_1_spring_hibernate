@@ -32,10 +32,12 @@ public class MainApp {
          System.out.println("First Name = "+user.getFirstName());
          System.out.println("Last Name = "+user.getLastName());
          System.out.println("Email = "+user.getEmail());
+         System.out.println("Car model = " + user.getCar().getModel());
+         System.out.println("Car series = " + user.getCar().getSeries());
          System.out.println();
       }
 
-      User user = userService.getUser("УАЗ Патриот", 5);
+      User user = userService.getUserByCar("УАЗ Патриот", 5);
 
       if (user != null) {
          System.out.println(user.getFirstName());

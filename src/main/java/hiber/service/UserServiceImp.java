@@ -32,16 +32,7 @@ public class UserServiceImp implements UserService {
 
    @Transactional(readOnly = true)
    @Override
-   public User getUser(String model, int series) {
-
-      return sessionFactory.getCurrentSession()
-              .createQuery(
-                      "FROM User u WHERE u.car.model = :model AND u.car.series = :series",
-                      User.class
-              )
-              .setParameter("model", model)
-              .setParameter("series", series)
-              .uniqueResult();
-
+   public User getUserByCar(String model, int series) {
+      return userDao.getUserByCar(model, series);
    }
 }
